@@ -1,0 +1,19 @@
+# systemd unit: start a bare X server with the kiosk script at boot.
+# Installed by setup_pi.sh (which replaces @USER@). NOT YET TESTED ON A PI.
+[Unit]
+Description=The Genetics Laboratory kiosk
+After=systemd-user-sessions.service sound.target
+Conflicts=getty@tty1.service
+
+[Service]
+User=@USER@
+PAMName=login
+TTYPath=/dev/tty1
+StandardInput=tty
+Environment=HOME=/home/@USER@
+ExecStart=/usr/bin/xinit /opt/genetics-lab/run_kiosk.sh -- :0 -nocursor -nolisten tcp vt1
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

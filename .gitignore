@@ -1,6 +1,6 @@
-__pycache__/
-*.pyc
-.pytest_cache/
-.venv/
-*.log
-temp/
+.tools/
+genetics-lab/.import/
+genetics-lab/export/
+*.tmp
+Roo-Code/
+.agents/

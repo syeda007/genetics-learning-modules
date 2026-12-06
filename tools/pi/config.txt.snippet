@@ -1,0 +1,13 @@
+
+# --- genetics-lab (added by setup_pi.sh; NOT YET TESTED on the target hardware) ---
+# OpenGL ES 2 through the Mesa VC4 driver (the default on current Raspberry Pi OS)
+dtoverlay=vc4-kms-v3d
+# Built-in headphone audio off; MAX98357A I2S amplifier on (check the overlay name and
+# the wiring: BCLK GPIO18, LRCLK GPIO19, DIN GPIO21)
+dtparam=audio=off
+dtoverlay=max98357a
+# The 7-inch 1024x600 display: many such HDMI panels need their mode forced. Check the
+# panel's own instructions first; with the KMS driver the mode is set in cmdline.txt with
+# video=HDMI-A-1:1024x600@60 instead.
+disable_overscan=1
+# --- end genetics-lab ---

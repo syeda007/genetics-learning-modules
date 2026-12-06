@@ -1,177 +1,120 @@
-# Genetics Experimentation System v2.0
-**University-Level Interactive Genetics Research Workstation**
-*M.Sc. Genetics | Raspberry Pi 3 + 7-inch HDMI | Desktop Simulation Mode*
+# The Genetics Laboratory
 
----
+An interactive Mendelian genetics lab built around Mendel's garden pea (*Pisum sativum*).
+Target: Raspberry Pi 3 Model B, 7" 1024×600 touchscreen, offline. Engine: **Godot 3.6.3, GLES2 renderer**.
 
-## Overview
+> **Status (2026-12-06):** all planned software modules are built and run on Windows. **Nothing has been run on a Raspberry Pi yet.** All performance figures below come from a Windows laptop and only check scene complexity (draw calls, vertices). Frame rate, RAM, touch, sound and temperature must be measured on the Pi; see [tools/pi/README.md](tools/pi/README.md).
 
-A professional, scientifically rigorous, fully offline PyQt5 application for postgraduate M.Sc. Genetics students. Provides interactive Mendelian inheritance experiments, chromosomal segregation visualizations, statistical analysis, population simulation, and an offline ML diagnostic classifier. Designed to run on a Raspberry Pi 3 with physical genotype selector switches and a 7-inch HDMI display, with full laptop simulation support.
+## Run it
 
-> **Scientific Principle:** The deterministic genetics engine is always the primary source of truth. The ML classifier is a supplementary, clearly labelled heuristic trained exclusively on synthetic educational simulation data.
+1. Get Godot **3.6.3** (standard, not Mono) from the official release page. In this workspace it is already in `.tools/godot/`.
+2. Open `genetics-lab/project.godot` in the Godot editor and press Play, or run:
+   ```
+   .tools/godot/Godot_v3.6.3-stable_win64.exe --path genetics-lab
+   ```
+   The mouse stands in for touch: drag to rotate, scroll to zoom, click to tap.
 
----
+### Tests
+```
+.tools/godot/Godot_v3.6.3-stable_win64.exe --no-window --path genetics-lab -s res://tests/run_tests.gd
+```
+Expected output: `936 passed, 0 failed`. The tests cover:
+- the genetics engine (monohybrid, dihybrid, trihybrid, incomplete dominance, codominance, lethal alleles, simulation)
+- the garden genes and breeding, including the mutation rate
+- that every garden variety can be bred from the starter plants
+- that every challenge can be solved and is not trivially met
+- that quiz answers match the engine, and every training problem
+- scoring and the save file
+- the χ² test (against known values) and Mendel's 1866 counts (each fits its ratio)
+- that every screen script compiles
 
-## v2.0 New Features
+### Export (for the Pi)
+```
+.tools/godot/Godot_v3.6.3-stable_win64.exe --no-window --path genetics-lab --export-pack "Linux/X11" export/genetics-lab.pck
+```
+This makes a 2.2 MB pack. It was checked on Windows by running it with `--main-pack` from another folder. Setting up the Pi: [tools/pi/README.md](tools/pi/README.md).
 
-### Cytogenetics Laboratory — Interactive Meiosis Visualization
-- Animated vector chromosome segregation with Q‑Painter rendering (~30 fps, capped for Pi 3)
-- Depicts Prophase I pairing, Metaphase I alignment, Anaphase I reductional division, Meiosis II equational division, and 4 haploid gamete products
-- Dihybrid independent assortment with switchable Metaphase I orientation (Orientation 1: AB/ab vs Orientation 2: Ab/aB)
-- Play/Pause/Next Stage/Prev Stage/Reset/Speed controls — fully keyboard-navigable
-- Biological annotation distinguishing chromosome segregation from recombination (chiasma)
-- F3 keyboard shortcut for direct access
+### Developer options
+Put these after `--`:
 
-### Upgraded Dynamic Punnett Square Laboratory
-- Animated gamete fusion (`⚡ Animate Fusion` button)
-- Interactive cell inspection: click or keyboard-navigate any cell to inspect maternal/paternal allele origin
-- Zygosity highlighting filter: All / Homozygous Dominant / Heterozygous / Homozygous Recessive
-- Step-by-step mathematical derivation (gametogenesis → Cartesian product → genotypic distribution)
-- 2×2 monohybrid and 4×4 dihybrid full support
+| Option | Effect |
+|---|---|
+| `--screen=garden` | Open a screen directly: `entrance`, `inspector`, `cross_bench`, `punnett_training`, `garden`, `game_start`, `game_hub`, `quiz`, `score`, `settings` |
+| `--params={"preset":4,"step":3}` | Parameters for that screen (JSON; each screen's file lists its own) |
+| `--calls=[["_breed"],["_select",0]]` | Call screen methods one after another (tests button flows without touching). `["main","click",x,y]` sends a real mouse click through the input system |
+| `--perf` | Show fps / ms / memory / draw calls / vertices and log them to `user://perf_log.csv`. CPU temperature is included on the Pi. |
+| `--shot=out.png --frames=60` | Save a screenshot after N frames, then quit |
+| `--nosave` | Never write the save or settings files |
+| `--demo-progress` | Load a sample game in progress (implies `--nosave`) |
 
-### Improved ML Diagnostic Laboratory (Experiment 06)
-- **Model training never runs on UI open.** Pre-trained artifacts are loaded from `ml/model_artifacts.joblib`
-- Reports actual trained depth (not configured depth) — both are verified to be 6
-- Actual per-sample inference latency measured at runtime via `time.perf_counter_ns()`
-- Held-out evaluation on previously unseen cross configurations: **75.8% accuracy, Macro F1 = 0.64**
-- Validation set accuracy: **82.6%** (used for model selection, not test set leakage)
-- Ambiguity warnings when multiple error categories produce indistinguishable submitted ratios
-- Candidate model comparison table: Decision Tree vs Random Forest vs Logistic Regression
-- Feature importance bar chart with Gini impurity reduction
-- Colour-coded confusion matrix from held-out unseen cross configurations
+The performance overlay can also be switched on in **Settings**.
 
-### Premium Scientific Stylesheet v2.0
-- QTabBar, QSlider, QRadioButton, QProgressBar, QToolTip, QSplitter all styled
-- Consistent deep-navy/teal/cyan scientific laboratory instrument aesthetic
+## What's in it
 
----
+| Screen | What the learner does |
+|---|---|
+| **Entrance** | A 3D pea plant as the hero object (tap it to inspect). Menu with 3 items: Pea plant / Cross bench / Practice & quiz, plus Glossary and Settings. The reading-only lessons were removed at the user's request (kept in `archive/lessons/`); the glossary is on every screen. |
+| **Specimen bench** | Set the plant's genotype for all 7 of Mendel's characters and watch the plant change. Open a pod: its peas appear large in the card, next to the ratio expected from self-pollination. Tap a pea to see its genotype and where each allele came from. |
+| **Cross bench** | Everything on one screen, updating together. Pick 1 or 2 traits and both parents' genotypes. The Punnett square shows each gamete's probability; tap a box to see the product rule. Ratios & probability: genotype and phenotype tables (boxes, fraction, %), and the product rule worked out with the cross's own numbers. Offspring & χ²: 16 / 100 / 1000 random peas (tap one for its genotype), observed vs expected, and a χ² test explained in plain words. Mendel's real 1866 counts for every F1 × F1 cross. "Fill it in myself" hides the answers until the student's square is right. Replaces the 6-step cross laboratory (kept in `archive/cross_lab/`). |
+| **Punnett square training** | 6 modules (set up the square, fill the boxes, ratios and percentages, find the parents, solve the whole square, two traits) plus a sandbox. Tap a box, then tap an answer. Checking marks each box right or wrong. |
+| **Training garden** | Breed any two plants of a category and look at a garden of 8 offspring in 3D. No points. |
+| **Garden game** | Choose one or more categories: complete dominance, incomplete dominance, codominance & lethal alleles, mutations. Start with starter plants, solve 39 challenges, collect 15 varieties and earn 4 badges. *Stats* compares the garden with its Punnett square. |
+| **Practice & quiz (hub)** | Opens straight away; a saved game is created automatically. Links Punnett training, the training garden, the garden game, the pre-quiz and quiz, and the score, and lists the learning outcomes. Name, experience and new game are optional, under "New game or player". One saved game per device. |
+| **Quiz / pre-quiz** | 6 questions, with feedback on every answer choice. Some questions are computed by the engine. The quiz allows 5 attempts, and, as in ASU, every attempt adds to the score. |
+| **Score summary** | Score breakdown, badges, collection and quiz attempts. |
+| **Settings & about** | Sound, performance display, reset the saved game, sources, credits and what is real vs. a model. |
 
-## Navigation
-
-| Key | Screen |
-|-----|--------|
-| F1 | Dashboard (Home) |
-| F2 | Module 01 Experiment Hub |
-| **F3** | **Cytogenetics: Meiosis Laboratory** |
-| F5 | Experimental Records Browser |
-| F12 | System Settings & Hardware |
-| Esc | Exit |
-
----
-
-## Installation
-
-### Requirements
-- Python 3.10+ (tested on 3.12)
-- PyQt5 ≥ 5.15.2
-- scikit-learn ≥ 1.3.0
-- pandas, numpy, scipy, joblib, pytest
-
-### Windows / Laptop (Simulation Mode)
-
-```powershell
-cd genetic-module
-python -m pip install PyQt5 scikit-learn pandas numpy scipy joblib pytest
-python ml/train_models.py      # Build ML artifacts (one-time)
-python main.py
+## Project layout
+```
+genetics-lab/
+  core/genetics/   gene.gd, pea_traits.gd, cross.gd, stats.gd  genetics engine and χ² test (tested)
+  core/garden/     garden_genes.gd, garden_sim.gd, challenges.gd   garden game logic (tested)
+  core/quiz/       quiz_bank.gd                                 questions (tested)
+  core/training/   punnett_problems.gd                          training problems (tested)
+  content/         mendel_data.gd                               Mendel's 1866 F2 counts (tested)
+  tests/           run_tests.gd                                 headless test runner
+  content/         glossary.gd                                  learner-facing text
+  app/             main.gd (router, perf, screenshots), ui.gd (theme), assets.gd (materials),
+                   progress.gd (save + score), sound.gd (synthesised sounds)
+  scene/           pea_plant.gd, pea_pod.gd, specimens.gd (seedlings, gel lanes, microscope
+                   views, tray), mesh_builder.gd, lab_set.gd, orbit_camera.gd, touch_surface.gd
+  screens/         entrance, inspector, cross_bench, punnett_training, garden,
+                   game_start, game_hub, quiz, score, settings (+ screen_base)
+  ui/              punnett_grid, editable_punnett, gamete_view, trait_icon, keyboard, gradient_bg
+  assets/fonts/    Fira Sans (SIL Open Font License, OFL.txt included)
+  export_presets.cfg
+tools/pi/          Pi kiosk setup (untested until the hardware arrives)
+docs/STAGE1_RESEARCH.md   curriculum audit, technology choice, budgets, risks
+docs/TEACHING_REVIEW.md   what each screen teaches, what was cut, learning outcomes
 ```
 
-### Raspberry Pi 3 (Production Mode)
+## Design decisions
+- **Look.** A brighter dark theme (user choice, 2026-12-06): deep teal-green gradient, glassy panels with a lit top edge and soft shadow, mint and amber accents, buttons that bounce when pressed, and panels that fade in. Godot was kept instead of three.js, because a browser on a 1 GB Pi 3 leaves too little memory.
+- **Alleles are always traceable.** Parent 1's alleles are teal and Parent 2's are amber everywhere. In the garden, each parent's two alleles are shown as chips, and tapping an offspring highlights the allele each parent passed on. On the specimen bench, a tapped pea shows what came from the pollen and what came from the egg cell.
+- **Procedural botanical meshes.** No Blender was available, and generating the plant in code gives exact control over triangle counts. Anatomy: zig-zag stem; large stipules; compound leaves with leaflet pairs and coiling tendrils; papilionaceous flowers (standard, wings, keel); pods with two valves; round seeds and dented wrinkled seeds with a hilum. Organs are drawn about 1.7× life size so they stay legible on a 7" screen.
+- **How traits show on the plant.** Tall and dwarf plants have the same number of nodes; dwarf plants have shorter internodes. Axial plants carry flowers in the leaf axils; terminal plants bunch them at the stem tip. Pod colour and shape follow the mother plant. Seed shape and colour belong to the next generation, so they are sampled from the plant crossed with itself.
+- **The garden game uses real pea examples, labelled.** ASU uses one flower-colour gene for every category, but pea flower colour only shows complete dominance. Each category therefore uses an example that genuinely shows its pattern, and the screen says which are real and which are models:
+  - flower colour P/p (real, complete dominance)
+  - starch-grain size from the R gene, seen down a microscope (real, incomplete dominance)
+  - a DNA marker seen as gel bands (a teaching model of real codominant markers)
+  - albino seedlings, cc (real kind of recessive lethal)
+  - flower colour with mutation (real gene; the mutation rate is greatly exaggerated)
+- **Authored content is labelled as such.** ASU's game structure was verified: categories, starter plants, 10 points per challenge, 100-point badges, collection, 6-question quiz with 5 attempts that all count (300 points), and the 50-point pre-quiz. Its actual challenges, quiz questions and Punnett training steps could not be verified, so the ones here were written for this lab. Because this lab has 39 challenges and 15 varieties (ASU: 50 and 14), the maximum score is 1,290 instead of ASU's 1,390.
+- **GLES2 budget.** One directional light plus ambient, vertex shading, no shadows, no post-processing, no textures, and no sound files (sounds are synthesised at start-up). Materials and seed meshes are shared. Only one screen is loaded at a time.
+- **Safe saving.** The save is written to a temporary file and then renamed, so a power cut cannot leave a half-written save.
 
-```bash
-sudo apt-get install python3-pyqt5 python3-sklearn python3-pandas python3-numpy python3-scipy python3-joblib
-cd genetic-module
-python3 ml/train_models.py     # Build ML artifacts offline
-python3 main.py
-```
-
-Edit `config/config.json` to set `"mode": "raspberry_pi"` for GPIO activation.
-
-### Quick Run (Windows)
-```powershell
-.\run_app.bat
-```
-
----
-
-## ML Classifier — Scientific Provenance
-
-```
-Model:            scikit-learn DecisionTreeClassifier
-Configured Depth: 6 | Actual Trained Depth: 6
-Training Set:     3,000 synthetic educational records
-Validation Set:   1,000 synthetic records (model selection)
-Held-out Set:     1,000 records with UNSEEN cross templates
-Val Accuracy:     82.6%  (used for candidate model selection)
-Held-out Acc:     75.8%  (generalization on unseen configurations)
-Held-out Macro F1: 0.64
-
-⚠ NOTICE: All data is SYNTHETIC educational simulation data.
-   This classifier has NOT been validated on real human student cohorts.
-   Class predictions indicate plausible error patterns,
-   NOT confirmed cognitive states.
-```
-
----
-
-## Running Tests
-
-```powershell
-python -m pytest tests/ -v
-```
-
-Expected: **24/24 tests passing.**
-
-| Test Suite | Tests | Status |
+## Measured scene cost (Windows, Intel UHD 620; not a Pi measurement)
+| Screen | Draw calls | Vertices/frame |
 |---|---|---|
-| test_genetics.py | Monohybrid & Dihybrid cross probabilities | ✅ 6/6 |
-| test_statistics.py | Chi-square GoF, df, Cochran warning | ✅ 4/4 |
-| test_simulation.py | Reproducibility, seed, LLN convergence | ✅ 4/4 |
-| test_hardware.py | Mock adapter, LED states, latency | ✅ 4/4 |
-| test_error_evaluation.py | Deterministic evaluator + ML inference | ✅ 4/4 |
-| test_ui_workflow.py | Screen navigation (11 screens), EXP01 workflow | ✅ 2/2 |
+| Entrance | 17 | 28.7k |
+| Specimen bench, pod open | 20–21 | 31–33k |
+| Cross bench (2D only: no 3D scene; its many 2D pea icons are not counted here and are unmeasured on a Pi) | 0 (3D) | 0 (3D) |
+| Garden: 8 flowering plants | 12 | 67.2k |
+| Garden: seeds + microscope views | 19 | 21.1k |
+| Garden: seedlings + gel lanes | 19 | 8.4k |
+| Garden: seedlings | 11 | 8.1k |
+| 2D screens (training, quiz, hub, score) | ≤ 5 | < 2k |
 
----
-
-## Raspberry Pi 3 Performance Notes
-
-- Animation frame rate capped at 30 fps via `QTimer` (33 ms interval)
-- All QPainter rendering uses native Qt vector graphics — no OpenGL/3D engine
-- ML inference: Decision Tree sub-millisecond on Pi 3 CPU (no cloud calls ever)
-- GPIO assignments preserved from v1.0 in `hardware/gpio_adapter.py` — not changed
-- Laptop simulation mode: `MockHardwareAdapter` emulates all switch and LED I/O
-
----
-
-## Repository Structure
-
-```
-genetic-module/
-├── main.py                          # Application entry point
-├── assets/styles.qss                # Premium scientific QSS v2.0
-├── genetics_engine/                 # Deterministic Mendelian cross engine
-├── biostatistics/                   # Chi-square GoF with Cochran validation
-├── simulations/                     # Stochastic population sampling
-├── ml/
-│   ├── error_classifier.py          # Offline classifier (load-only on UI)
-│   ├── train_models.py              # Explicit training pipeline (run once)
-│   ├── model_artifacts.joblib       # Pre-trained artifacts with diagnostics
-│   ├── model_decision_tree.joblib   # Legacy artifact (backward compat)
-│   ├── synthetic_data.py            # Synthetic data generator
-│   └── deterministic_evaluator.py  # Rule-based correctness engine
-├── hardware/                        # GPIO adapter + mock simulation adapter
-├── ui/
-│   ├── components/
-│   │   ├── meiosis_widget.py        # NEW: Animated meiosis canvas
-│   │   ├── punnett_widget.py        # UPGRADED: Interactive Punnett square
-│   │   ├── chart_widget.py          # Scientific bar chart
-│   │   └── hardware_status_widget.py
-│   └── screens/
-│       ├── dashboard_screen.py      # Updated: Meiosis Lab shortcut
-│       ├── meiosis_screen.py        # NEW: Cytogenetics laboratory
-│       ├── exp06_evaluation_ai.py   # UPGRADED: Full ML diagnostics
-│       └── exp01-05_*.py            # Existing experiment screens
-├── data/                            # Experiment records & synthetic CSV
-├── tests/                           # 24 automated tests
-└── config/                          # System configuration JSON
-```
+## Not done yet
+- **Everything on the Raspberry Pi.** That means installation, the display mode, touch, I²S sound, frame rate, RAM and temperature. The scripts are ready in `tools/pi/` but untested. This waits for the hardware.
+- ASU's printable worksheet was left out: the kiosk has no printer.
