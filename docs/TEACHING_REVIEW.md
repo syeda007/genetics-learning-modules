@@ -42,9 +42,27 @@ After using the app, a student should be able to do the following.
 | 7 | Explain why real counts differ from expected ones, and test the fit with χ² (df = classes − 1, p ≥ 0.05 means the data fit) | Cross bench (Offspring & χ²) |
 | 8 | Judge Mendel's 1866 data with the same test | Cross bench ("Mendel's data") |
 | 9 | Recognise incomplete dominance, codominance, a lethal allele (2:1) and a new mutation from breeding results | Practice & quiz → garden game |
+| 10 | Predict what offspring will look like from what the parents look like, and follow a family over generations (pure lines → F1 all alike → F2 3:1) | Cross bench → Grow plants |
 
 ## 4. Known limits
 
 - The χ² test is shown for teaching. It does not check the "expected count ≥ 5" rule beyond a warning when the sample is small.
 - In the garden game, starch grains and the DNA marker are labelled models. The pea's real *R* gene does cause starch differences, but the app's picture is simplified.
 - Usability has not been tested with students yet, and nothing has been tested on the Raspberry Pi.
+
+## 5. Second review: one story instead of scattered facts (2026-12-07)
+
+The user found the Cross bench hard to follow. Its information was spread over two views, two tabs, pop-ups and a hidden toggle. What was missing was a reason to look, and a next step after looking. The bench now follows **Predict → Observe → Explain**:
+
+| Step | What the student does | Why it helps learning |
+|---|---|---|
+| 1 Predict | Guesses the ratio before any answer is shown, then sees the square and "Chances for one child" | Committing to a guess makes students test their own understanding, so a wrong guess is noticed and remembered |
+| 2 Grow | Watches 8 real offspring plants and breeds two of them | The ratio becomes something you see, and chance becomes visible (8 plants rarely give exactly 6 : 2) |
+| 3 Explain | Reads why it happened for this cross, tests counts with χ², and gets a "Try next" suggestion | Closes the loop, and leads along Mendel's path without a teacher at the bench |
+
+Each kind of information now lives in one place:
+- Ratios and probabilities are in step 1.
+- Plants are in step 2.
+- Reasons and statistics are in step 3.
+
+New probability content: the sum rule (OR), conditional probability (GIVEN, e.g. 2/3 of tall F2 plants are Tt) and the binomial for a family of 4.

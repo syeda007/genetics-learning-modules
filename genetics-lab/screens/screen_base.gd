@@ -163,10 +163,11 @@ func hide_glossary() -> void:
 
 # --- helpers shared by the 2D screens ------------------------------------------------
 
-func add_bg() -> void:
+func add_bg() -> Control:
 	var bg = load("res://ui/gradient_bg.gd").new()
 	ui_root.add_child(bg)
 	ui_root.move_child(bg, 0)
+	return bg
 
 
 var _modal: Control

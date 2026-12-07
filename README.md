@@ -3,6 +3,8 @@
 An interactive Mendelian genetics lab built around Mendel's garden pea (*Pisum sativum*).
 Target: Raspberry Pi 3 Model B, 7" 1024×600 touchscreen, offline. Engine: **Godot 3.6.3, GLES2 renderer**.
 
+**Try it in a browser:** https://syeda007.github.io/genetics-learning-modules/ (web build on the `gh-pages` branch; best on a laptop or desktop with Chrome, Edge or Firefox).
+
 > **Status (2026-12-06):** all planned software modules are built and run on Windows. **Nothing has been run on a Raspberry Pi yet.** All performance figures below come from a Windows laptop and only check scene complexity (draw calls, vertices). Frame rate, RAM, touch, sound and temperature must be measured on the Pi; see [tools/pi/README.md](tools/pi/README.md).
 
 ## Run it
@@ -55,7 +57,7 @@ The performance overlay can also be switched on in **Settings**.
 |---|---|
 | **Entrance** | A 3D pea plant as the hero object (tap it to inspect). Menu with 3 items: Pea plant / Cross bench / Practice & quiz, plus Glossary and Settings. The reading-only lessons were removed at the user's request (kept in `archive/lessons/`); the glossary is on every screen. |
 | **Specimen bench** | Set the plant's genotype for all 7 of Mendel's characters and watch the plant change. Open a pod: its peas appear large in the card, next to the ratio expected from self-pollination. Tap a pea to see its genotype and where each allele came from. |
-| **Cross bench** | Everything on one screen, updating together. Pick 1 or 2 traits and both parents' genotypes. The Punnett square shows each gamete's probability; tap a box to see the product rule. Ratios & probability: genotype and phenotype tables (boxes, fraction, %), and the product rule worked out with the cross's own numbers. Offspring & χ²: 16 / 100 / 1000 random peas (tap one for its genotype), observed vs expected, and a χ² test explained in plain words. Mendel's real 1866 counts for every F1 × F1 cross. "Fill it in myself" hides the answers until the student's square is right. Replaces the 6-step cross laboratory (kept in `archive/cross_lab/`). |
+| **Cross bench** | One experiment told in 3 steps (tabs in the top bar, never a wizard). The left panel always shows the set-up: 1 or 2 traits, each parent chosen by how it looks ("Tall / Tt"), and classic crosses. **1 Predict:** the student first guesses the result (e.g. 3 : 1 or all alike); then the Punnett square appears, with the chance of every gamete (tap a box to see the product rule), next to "Chances for one child": each look as a fraction, % and bar, plus four probability questions worked out for this cross: AND (product rule), OR (sum rule), GIVEN (e.g. a tall F2 plant is Tt with chance 2/3) and OUT OF 4 (binomial). "Build it myself" hides the answers until the student's square is right. **2 Grow:** the parents and 8 offspring grow as 3D plants (fresh random offspring each time); tap two children and cross them for the next generation, labelled F1, F2, F3 when the first parents were pure lines. **3 Explain:** why it happened, in plain words built from this cross, and a "Try next" suggestion that leads along Mendel's path (pure lines → F1 → F2 → test cross → two traits → Mendel's data). Real counts (the 8 grown, 100, 1000 or Mendel's 1866 data) are compared with the expectation by a χ² test. |
 | **Punnett square training** | 6 modules (set up the square, fill the boxes, ratios and percentages, find the parents, solve the whole square, two traits) plus a sandbox. Tap a box, then tap an answer. Checking marks each box right or wrong. |
 | **Training garden** | Breed any two plants of a category and look at a garden of 8 offspring in 3D. No points. |
 | **Garden game** | Choose one or more categories: complete dominance, incomplete dominance, codominance & lethal alleles, mutations. Start with starter plants, solve 39 challenges, collect 15 varieties and earn 4 badges. *Stats* compares the garden with its Punnett square. |
@@ -109,6 +111,7 @@ docs/TEACHING_REVIEW.md   what each screen teaches, what was cut, learning outco
 | Entrance | 17 | 28.7k |
 | Specimen bench, pod open | 20–21 | 31–33k |
 | Cross bench (2D only: no 3D scene; its many 2D pea icons are not counted here and are unmeasured on a Pi) | 0 (3D) | 0 (3D) |
+| Cross bench, Grow plants view (2 parents + 8 offspring plants) | 61 | 110k (heaviest screen; must be checked on the Pi) |
 | Garden: 8 flowering plants | 12 | 67.2k |
 | Garden: seeds + microscope views | 19 | 21.1k |
 | Garden: seedlings + gel lanes | 19 | 8.4k |
