@@ -19,6 +19,9 @@ var flash = {"row": -1, "col": -1, "t": 0.0}
 var band = 28.0
 var show_probs = false  # write each gamete's probability (1/2, 1/4) under it
 var header = 58.0
+var top_label = "Parent 1 gametes"
+var side_label = "Parent 2 gametes"
+var show_heads = true   # false hides the gamete letters (until they "arrive" in an animation)
 var _icons = []
 
 
@@ -168,11 +171,11 @@ func _draw() -> void:
 	var o = Vector2(band + header, band + header)
 
 	# Parent labels
-	var t1 = "Parent 1 gametes"
+	var t1 = top_label
 	var w1 = f_label.get_string_size(t1).x
 	draw_string(f_label, Vector2(o.x + (cs * n_cols - w1) * 0.5, 19), t1, UI.P1)
 	draw_set_transform(Vector2(19, o.y + cs * n_rows * 0.5), -PI / 2, Vector2.ONE)
-	var t2 = "Parent 2 gametes"
+	var t2 = side_label
 	var w2 = f_label.get_string_size(t2).x
 	draw_string(f_label, Vector2(-w2 * 0.5, 0), t2, UI.P2)
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
@@ -182,12 +185,14 @@ func _draw() -> void:
 		var rect = Rect2(Vector2(o.x + c * cs, band), Vector2(cs, header)).grow(-3)
 		var hl = flash.t > 0.0 and flash.col == c
 		draw_style_box(UI.box(Color(UI.P1.r, UI.P1.g, UI.P1.b, 0.28 if hl else 0.12), 10, UI.P1 if hl else Color(UI.P1.r, UI.P1.g, UI.P1.b, 0.35), 1), rect)
-		_draw_head(f_head, result.top_gametes[c], rect, UI.P1, n_cols)
+		if show_heads:
+			_draw_head(f_head, result.top_gametes[c], rect, UI.P1, n_cols)
 	for r in n_rows:
 		var rect = Rect2(Vector2(band, o.y + r * cs), Vector2(header, cs)).grow(-3)
 		var hl = flash.t > 0.0 and flash.row == r
 		draw_style_box(UI.box(Color(UI.P2.r, UI.P2.g, UI.P2.b, 0.28 if hl else 0.12), 10, UI.P2 if hl else Color(UI.P2.r, UI.P2.g, UI.P2.b, 0.35), 1), rect)
-		_draw_head(f_head, result.side_gametes[r], rect, UI.P2, n_rows)
+		if show_heads:
+			_draw_head(f_head, result.side_gametes[r], rect, UI.P2, n_rows)
 
 	# Cells
 	for r in n_rows:
