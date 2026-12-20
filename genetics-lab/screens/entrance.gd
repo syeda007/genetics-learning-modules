@@ -40,7 +40,7 @@ func build() -> void:
 
 	var menu = UI.vbox(8)
 	menu.add_child(_menu_button("1", "Pea plant", "See the 7 traits; change alleles; open pods", "inspector"))
-	menu.add_child(_menu_button("2", "Mendel's experiments", "Pick a trait, cross step by step, or cross freely", "mendel_path"))
+	menu.add_child(_menu_button("2", "Monohybrid cross", "One trait: parents, F1, F2 and probability", "monohybrid"))
 	menu.add_child(_menu_button("3", "Practice & quiz", "Garden challenges, Punnett problems, quiz", "game_hub"))
 	col.add_child(menu)
 
