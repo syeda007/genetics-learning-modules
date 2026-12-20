@@ -875,7 +875,7 @@ func _head(geno: String, cols: Array, size: float) -> Control:
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var lk = _looks(geno)
 	var c = _class_col(_look(geno))
-	p.add_stylebox_override("panel", UI.box(Color(0.09, 0.2, 0.18, 0.9), int(size * 0.5), c, 2, 12, 2))
+	p.add_stylebox_override("panel", UI.box(Color(0.07, 0.15, 0.135, 0.9), int(size * 0.5), c, 2, 12, 2))
 	var row = UI.hbox(6)
 	for pr in lk:
 		var ic = TraitIcon.new().setup(pr[0], pr[1], size * 0.8)
@@ -1266,7 +1266,7 @@ func _kids_kicker() -> String:
 func _ratio_box() -> PanelContainer:
 	var p = PanelContainer.new()
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.add_stylebox_override("panel", UI.box(Color(0.09, 0.2, 0.18, 0.7), 14, UI.LINE, 1, 12, 10))
+	p.add_stylebox_override("panel", UI.box(Color(0.07, 0.15, 0.135, 0.7), 14, UI.LINE, 1, 12, 10))
 	var v = UI.vbox(6)
 	p.add_child(v)
 	v.add_child(UI.label("GENOTYPIC RATIO" if mode == "geno" else "PHENOTYPIC RATIO", 12, UI.GREEN, "SemiBold"))
@@ -1451,7 +1451,7 @@ func _fx_gametes() -> void:
 		var l = UI.label("gametes: " + (("all " + kinds[0]) if kinds.size() == 1 else PoolStringArray(kinds).join(", ")), 15, UI.IVORY, "SemiBold")
 		var lp = PanelContainer.new()
 		lp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		lp.add_stylebox_override("panel", UI.box(Color(0.06, 0.15, 0.13, 0.85), 10, Color(0, 0, 0, 0), 0, 10, 3))
+		lp.add_stylebox_override("panel", UI.box(Color(0.045, 0.11, 0.1, 0.85), 10, Color(0, 0, 0, 0), 0, 10, 3))
 		lp.add_child(l)
 		fx.add_child(lp)
 		lp.rect_position = base + Vector2(-lp.get_combined_minimum_size().x * 0.5, 100)
@@ -1811,7 +1811,7 @@ func _show_banner() -> void:
 	var bt = _banner_text()
 	banner = PanelContainer.new()
 	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	banner.add_stylebox_override("panel", UI.box(Color(0.06, 0.15, 0.13, 0.88), 16, UI.AMBER, 1, 16, 8))
+	banner.add_stylebox_override("panel", UI.box(Color(0.045, 0.11, 0.1, 0.88), 16, UI.AMBER, 1, 16, 8))
 	var v = UI.vbox(2)
 	banner.add_child(v)
 	v.add_child(UI.label(bt[0], 18, UI.AMBER, "SemiBold"))

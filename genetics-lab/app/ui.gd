@@ -2,20 +2,20 @@
 # Everything is built in code (no imported textures) so it runs offline with zero import step.
 extends Node
 
-# --- palette: brighter dark lab (deep teal-green, glassy panels, mint and amber accents) ---
-const BG = Color("143a33")          # behind 3D scenes; 2D screens use a gradient (bg_top/bg_bottom)
-const BG_TOP = Color("1d4a41")
-const BG_BOTTOM = Color("0e2722")
-const SURFACE = Color(0.13, 0.29, 0.26, 0.86)    # glass panels
-const SURFACE_2 = Color(0.17, 0.35, 0.31, 0.95)
-const SURFACE_3 = Color(0.22, 0.43, 0.38, 1.0)
+# --- palette: dark lab (deep teal-green, glassy panels, mint and amber accents) ---
+const BG = Color("0f2c26")          # behind 3D scenes; 2D screens use a gradient (bg_top/bg_bottom)
+const BG_TOP = Color("163831")
+const BG_BOTTOM = Color("0a1d1a")
+const SURFACE = Color(0.10, 0.22, 0.20, 0.88)    # glass panels
+const SURFACE_2 = Color(0.13, 0.27, 0.24, 0.96)
+const SURFACE_3 = Color(0.17, 0.34, 0.30, 1.0)
 const LINE = Color(0.80, 1.0, 0.92, 0.20)
 const EDGE = Color(0.75, 1.0, 0.90, 0.38)        # lit top edge of panels
 const IVORY = Color("fbf8ef")
 const MUTED = Color("c4ddd3")
 const DIM = Color("8fb0a5")
 const GREEN = Color("72e6ad")       # mint
-const FOREST = Color("23a06a")      # primary buttons
+const FOREST = Color("1d8c5c")      # primary buttons
 const TEAL = Color("5ed6e6")
 const AMBER = Color("ffc35e")
 const DANGER = Color("ff8b74")

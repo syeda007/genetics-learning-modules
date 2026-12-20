@@ -207,7 +207,7 @@ func _draw() -> void:
 	var o = BAND + head
 	var end = o + cell * n
 	var a = clamp(lines * 3.0, 0.0, 1.0)
-	draw_style_box(UI.box(Color(0.09, 0.2, 0.18, 0.94 * a), 18, Color(UI.EDGE.r, UI.EDGE.g, UI.EDGE.b, UI.EDGE.a * a), 1),
+	draw_style_box(UI.box(Color(0.07, 0.15, 0.135, 0.94 * a), 18, Color(UI.EDGE.r, UI.EDGE.g, UI.EDGE.b, UI.EDGE.a * a), 1),
 		Rect2(Vector2.ZERO, rect_size))
 
 	var f = UI.font(14, "SemiBold")

@@ -14,7 +14,7 @@ func build(opts: Dictionary = {}) -> void:
 	env = Environment.new()
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = UI.BG
-	env.ambient_light_color = Color("a8c8bb")
+	env.ambient_light_color = Color("94b5a8")
 	env.ambient_light_energy = opts.get("ambient", 0.7)
 	env.fog_enabled = true
 	env.fog_color = UI.BG
@@ -42,8 +42,8 @@ func _backdrop(radius: float) -> void:
 	# Curved cyclorama behind the specimen: charcoal with a faint green glow at plant height.
 	var b = MB.new()
 	var seg = 24
-	var rows = [[-0.4, Color("123530")], [0.3, Color("1a463e")], [1.0, Color("21564b")],
-		[1.7, Color("1a463e")], [3.2, Color("10302a")]]
+	var rows = [[-0.4, Color("0e2824")], [0.3, Color("14342e")], [1.0, Color("194038")],
+		[1.7, Color("14342e")], [3.2, Color("0c2420")]]
 	var prev = []
 	for r in rows.size():
 		var y: float = rows[r][0]
@@ -89,7 +89,7 @@ func _backdrop(radius: float) -> void:
 
 func _floor() -> void:
 	var b = MB.new()
-	b.disc(Vector3(0, -0.36, 0), 7.0, 32, Color("1f453d"), Color("113029"), 4)
+	b.disc(Vector3(0, -0.36, 0), 7.0, 32, Color("17342e"), Color("0d241f"), 4)
 	var mi = MeshInstance.new()
 	mi.mesh = b.commit()
 	mi.material_override = Assets.mat_unshaded
@@ -101,7 +101,7 @@ func add_pedestal(pos: Vector3, radius: float = 0.34, parent: Node = null) -> vo
 	# Specimen stage: dark plinth, thin teal light ring, warm pool of light around the pot.
 	var b = MB.new()
 	var top = -0.17
-	var col = Color("27453e")
+	var col = Color("1d342e")
 	b.lathe(Vector3.ZERO, [[radius * 1.05, -0.36], [radius, top - 0.012], [radius * 0.985, top], [0.0, top]],
 		32, [col.darkened(0.3), col, col.lightened(0.08), col.lightened(0.08)])
 	var mi = MeshInstance.new()
