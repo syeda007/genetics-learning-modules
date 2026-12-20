@@ -20,7 +20,7 @@ Target: Raspberry Pi 3 Model B, 7" 1024×600 touchscreen, offline. Engine: **God
 ```
 .tools/godot/Godot_v3.6.3-stable_win64.exe --no-window --path genetics-lab -s res://tests/run_tests.gd
 ```
-Expected output: `938 passed, 0 failed`. The tests cover:
+Expected output: `940 passed, 0 failed`. The tests cover:
 - the genetics engine (monohybrid, dihybrid, trihybrid, incomplete dominance, codominance, lethal alleles, simulation)
 - the garden genes and breeding, including the mutation rate
 - that every garden variety can be bred from the starter plants
@@ -41,7 +41,7 @@ Put these after `--`:
 
 | Option | Effect |
 |---|---|
-| `--screen=garden` | Open a screen directly: `entrance`, `inspector`, `monohybrid`, `cross_bench`, `punnett_training`, `garden`, `game_start`, `game_hub`, `quiz`, `score`, `settings` |
+| `--screen=garden` | Open a screen directly: `entrance`, `inspector`, `monohybrid`, `dihybrid`, `cross_bench`, `punnett_training`, `garden`, `game_start`, `game_hub`, `quiz`, `score`, `settings` |
 | `--params={"preset":4,"step":3}` | Parameters for that screen (JSON; each screen's file lists its own) |
 | `--calls=[["_breed"],["_select",0]]` | Call screen methods one after another (tests button flows without touching). `["main","click",x,y]` sends a real mouse click through the input system |
 | `--perf` | Show fps / ms / memory / draw calls / vertices and log them to `user://perf_log.csv`. CPU temperature is included on the Pi. |
@@ -55,9 +55,10 @@ The performance overlay can also be switched on in **Settings**.
 
 | Screen | What the learner does |
 |---|---|
-| **Entrance** | A 3D pea plant as the hero object (tap it to inspect). Menu with 3 items: Pea plant / Monohybrid cross / Practice & quiz, plus Glossary and Settings. The reading-only lessons were removed at the user's request (kept in `archive/lessons/`); the glossary is on every screen. |
+| **Entrance** | A 3D pea plant as the hero object (tap it to inspect). Menu with 4 items: Pea plant / Monohybrid cross / Dihybrid cross / Practice & quiz, plus Glossary and Settings. The reading-only lessons were removed at the user's request (kept in `archive/lessons/`); the glossary is on every screen. |
 | **Specimen bench** | Set the plant's genotype for all 7 of Mendel's characters and watch the plant change. Open a pod: its peas appear large in the card, next to the ratio expected from self-pollination. Tap a pea to see its genotype and where each allele came from. |
-| **Monohybrid cross** | Choose one of the 7 characteristics (animated cards), then 4 locked steps. **1 Parents:** a carousel (swipe or arrows) of the two pure parents, e.g. TT and tt: allele balls above each 3D plant (filled = dominant, ring = recessive; teal = seed parent, amber = pollen parent), a box below (genotype, phenotype, homozygous). A Genotype / Phenotype switch in the side panel. Cross: predict first, then watch gametes form, pollination, fertilisation and the 4 F1 children grow (all Tt, heterozygous), with genotypic and phenotypic ratio bars. **2 F1:** two F1 plants become the parents and are crossed. **3 F2:** the Punnett square draws itself and its 4 boxes become the 4 children (1 TT : 2 Tt : 1 tt, 3 : 1). **4 Probability:** 4 questions answered by counting Punnett boxes (3/4, 1/4, 1/2, 2/3); ends with Mendel's real F2 counts. |
+| **Monohybrid cross** | Choose one of the 7 characteristics (animated cards), then 4 locked steps: Parents, F1, F2, Probability. **Parents:** a carousel (swipe or arrows) of the two pure parents, e.g. TT and tt. Only the part of the plant that shows the characteristic is shown (seed, flower, pod or whole plant), with allele balls above it (filled = dominant, ring = recessive; teal = seed parent, amber = pollen parent) and a box below. A Genotype / Phenotype switch shows one view at a time everywhere. **Each cross:** gametes form, pollen travels, a large Punnett square draws itself in the middle and fills box by box. It then explains itself in steps (gametes, fertilisation, genotypes, phenotypes) before the 4 children grow. **F1:** all Tt. **F2:** 1 TT : 2 Tt : 1 tt, 3 : 1. **Probability:** explained on the square, not quizzed: each box 1/4, the sum rule, a chance among only some plants (2/3), and Mendel's counts. |
+| **Dihybrid cross** | The same flow for two characteristics (tap two cards), built on the monohybrid screen (`screens/dihybrid.gd` extends `screens/monohybrid.gd`). P: RRYY × rryy. Each cross has a 4 × 4 Punnett square. **F1:** all RrYy (a dihybrid), both dominant traits show. **F2:** independent assortment (4 kinds of gamete, 1/4 each), 16 boxes, 9 genotypes (1:2:1:2:4:2:1:2:1), 9 : 3 : 3 : 1 with recombinants, and each gene alone still 3 : 1. The 4 F2 children are one of each kind of plant. **Probability:** the product rule (3/4 × 3/4 = 9/16, 1/4 × 1/4 = 1/16, 3/4 × 1/4 = 3/16, 1/2 × 1/2 = 1/4) and Mendel's 315 : 108 : 101 : 32. |
 | **Cross bench** | (No longer on the home menu; the file is kept.) One experiment told in 3 steps (tabs in the top bar, never a wizard). The left panel always shows the set-up: 1 or 2 traits, each parent chosen by how it looks ("Tall / Tt"), and classic crosses. **1 Predict:** the student first guesses the result (e.g. 3 : 1 or all alike); then the Punnett square appears, with the chance of every gamete (tap a box to see the product rule), next to "Chances for one child": each look as a fraction, % and bar, plus four probability questions worked out for this cross: AND (product rule), OR (sum rule), GIVEN (e.g. a tall F2 plant is Tt with chance 2/3) and OUT OF 4 (binomial). "Build it myself" hides the answers until the student's square is right. **2 Grow:** the parents and 8 offspring grow as 3D plants (fresh random offspring each time); tap two children and cross them for the next generation, labelled F1, F2, F3 when the first parents were pure lines. **3 Explain:** why it happened, in plain words built from this cross, and a "Try next" suggestion that leads along Mendel's path (pure lines → F1 → F2 → test cross → two traits → Mendel's data). Real counts (the 8 grown, 100, 1000 or Mendel's 1866 data) are compared with the expectation by a χ² test. |
 | **Punnett square training** | 6 modules (set up the square, fill the boxes, ratios and percentages, find the parents, solve the whole square, two traits) plus a sandbox. Tap a box, then tap an answer. Checking marks each box right or wrong. |
 | **Training garden** | Breed any two plants of a category and look at a garden of 8 offspring in 3D. No points. |
@@ -81,7 +82,7 @@ genetics-lab/
                    progress.gd (save + score), sound.gd (synthesised sounds)
   scene/           pea_plant.gd, pea_pod.gd, specimens.gd (seedlings, gel lanes, microscope
                    views, tray), mesh_builder.gd, lab_set.gd, orbit_camera.gd, touch_surface.gd
-  screens/         entrance, inspector, monohybrid, cross_bench, punnett_training, garden,
+  screens/         entrance, inspector, monohybrid, dihybrid, cross_bench, punnett_training, garden,
                    game_start, game_hub, quiz, score, settings (+ screen_base)
   ui/              allele_ball, punnett_stage, ratio_bar, punnett_grid, editable_punnett, gamete_view, trait_icon, keyboard, gradient_bg
   assets/fonts/    Fira Sans (SIL Open Font License, OFL.txt included)

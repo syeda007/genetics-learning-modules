@@ -16,6 +16,7 @@ const SCREENS = {
 	"inspector": "res://screens/inspector.gd",
 	"cross_bench": "res://screens/cross_bench.gd",
 	"monohybrid": "res://screens/monohybrid.gd",
+	"dihybrid": "res://screens/dihybrid.gd",
 	"garden": "res://screens/garden.gd",
 	"punnett_training": "res://screens/punnett_training.gd",
 	"game_start": "res://screens/game_start.gd",

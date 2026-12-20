@@ -38,10 +38,11 @@ func build() -> void:
 	col.add_child(sub)
 	col.add_child(UI.spacer(false))
 
-	var menu = UI.vbox(8)
+	var menu = UI.vbox(6)
 	menu.add_child(_menu_button("1", "Pea plant", "See the 7 traits; change alleles; open pods", "inspector"))
 	menu.add_child(_menu_button("2", "Monohybrid cross", "One trait: parents, F1, F2 and probability", "monohybrid"))
-	menu.add_child(_menu_button("3", "Practice & quiz", "Garden challenges, Punnett problems, quiz", "game_hub"))
+	menu.add_child(_menu_button("3", "Dihybrid cross", "Two traits: independent assortment, 9 : 3 : 3 : 1", "dihybrid"))
+	menu.add_child(_menu_button("4", "Practice & quiz", "Garden challenges, Punnett problems, quiz", "game_hub"))
 	col.add_child(menu)
 
 	var foot = UI.hbox(10)
@@ -57,7 +58,7 @@ func build() -> void:
 
 
 func _menu_button(num: String, title: String, sub: String, screen: String) -> Button:
-	var b = UI.button("", self, "_open", [screen], "secondary", Vector2(410, 64))
+	var b = UI.button("", self, "_open", [screen], "secondary", Vector2(410, 58))
 	var h = UI.hbox(14)
 	h.set_anchors_preset(Control.PRESET_WIDE)
 	h.margin_left = 16
@@ -70,7 +71,7 @@ func _menu_button(num: String, title: String, sub: String, screen: String) -> Bu
 	var v = UI.vbox(0)
 	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	v.add_child(UI.label(title, 20, UI.IVORY, "SemiBold"))
-	v.add_child(UI.label(sub, 15, UI.MUTED))
+	v.add_child(UI.label(sub, 14, UI.MUTED))
 	h.add_child(v)
 	h.add_child(UI.spacer())
 	var arrow = UI.label("›", 30, UI.DIM)
